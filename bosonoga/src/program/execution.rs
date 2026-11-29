@@ -123,6 +123,8 @@ struct Execution<'a> {
     // gfx_await_next_frame, and the while or call that a step error names.
     running: &'static str,
     steps: usize,
+    // The statements that the last gfx_frame ran, which gfx_frame_steps reads.
+    frame_steps: usize,
     at: usize,
 }
 
@@ -140,6 +142,7 @@ impl<'a> Execution<'a> {
             io,
             running: "",
             steps: 0,
+            frame_steps: 0,
             at: 0,
         }
     }
@@ -295,6 +298,9 @@ impl<'a> Execution<'a> {
         let running = mem::replace(&mut self.running, word);
         let steps = mem::replace(&mut self.steps, 0);
         let flow = self.block(statements);
+        if word == "gfx_frame" {
+            self.frame_steps = self.steps;
+        }
         self.running = running;
         self.steps = steps;
         self.frames.extend(calls);
@@ -320,6 +326,8 @@ impl<'a> Execution<'a> {
                 super::heap::bytes(&self.frames, &program.arrays, &self.scene, &self.output);
             self.set_section_slot(program.heap_slot, Value::U64(bytes));
         }
+        let frame_steps = u64::try_from(self.frame_steps).unwrap_or(u64::MAX);
+        self.set_section_slot(program.frame_steps_slot, Value::U64(frame_steps));
         self.scene = Scene {
             clear: program.background,
             shapes: Vec::new(),

@@ -216,6 +216,13 @@ impl<'input> Checker<'_, 'input> {
             let slot = self.read_slot(|program| &mut program.heap_slot);
             return Ok((Operand::Slot(slot), Kind::U64));
         }
+        if word == "gfx_frame_steps" {
+            if !in_frame {
+                return Self::fail(at, "gfx_frame_steps can only be in gfx_frame");
+            }
+            let slot = self.read_slot(|program| &mut program.frame_steps_slot);
+            return Ok((Operand::Slot(slot), Kind::U64));
+        }
         if let Some(slot) = self.program.delta_time_slot
             && in_frame
         {

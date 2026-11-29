@@ -306,6 +306,23 @@ fn gfx_step_limit() {
     );
 }
 
+// gfx_frame_steps is the statements that the last gfx_frame ran, as the
+// limit of a frame counts them
+#[test]
+fn gfx_frame_steps() {
+    let (result, scenes) = run_gfx("test/gfx_frame_steps.bosonoga", vec![Input::default(); 3]);
+    assert_eq!(result, Ok(ExitStatus::Success));
+    let mut widths = Vec::new();
+    for scene in &scenes {
+        for shape in &scene.shapes {
+            if let Shape::Rectangle { width, .. } = shape {
+                widths.push(*width);
+            }
+        }
+    }
+    assert_eq!(widths, [1.0, 11.0, 11.0]);
+}
+
 // The aka_i32 functions that gfx_frame calls place the camera and slice the grid.
 #[test]
 fn gfx_aka_camera_3d() {
