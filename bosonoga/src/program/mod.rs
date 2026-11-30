@@ -294,9 +294,10 @@ pub struct Program {
     // Of gfx_key, for gfx_key_down and gfx_key_up.
     pub(crate) key_slot: Option<Slot>,
     pub(crate) delta_time_slot: Option<Slot>,
-    // Of gfx_heap_bytes, gfx_mouse_move_x, gfx_mouse_move_y and
-    // gfx_mouse_captured, each only when the program reads it.
+    // Of gfx_heap_bytes, gfx_frame_steps, gfx_mouse_move_x, gfx_mouse_move_y
+    // and gfx_mouse_captured, each only when the program reads it.
     pub(crate) heap_slot: Option<Slot>,
+    pub(crate) frame_steps_slot: Option<Slot>,
     pub(crate) mouse_move_x_slot: Option<Slot>,
     pub(crate) mouse_move_y_slot: Option<Slot>,
     pub(crate) mouse_captured_slot: Option<Slot>,

@@ -138,6 +138,7 @@ lega gfx_mouse_capture
 lega gfx_mouse_release
 
 // gfx values
+lega gfx_frame_steps
 lega gfx_height
 lega gfx_key
 lega gfx_key_held

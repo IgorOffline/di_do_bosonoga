@@ -206,6 +206,7 @@ lega gfx_mouse_release
 
 // gfx values
 lega gfx_delta_time
+lega gfx_frame_steps
 lega gfx_heap_bytes
 lega gfx_height
 lega gfx_key

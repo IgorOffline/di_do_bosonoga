@@ -1,0 +1,21 @@
+// gfx_frame_steps.bosonoga
+//
+// Each frame draws a rectangle 1 wider than the statements that the last
+// gfx_frame ran, which none had before the first.
+
+gfx_frame
+di
+  val width is to_f32 gfx_frame_steps then to_add 1d0_f32
+  gfx_draw_rectangle 0d0_f32 0d0_f32 width 1d0_f32 color_cube
+  for une_turn from 0_i32 to 5_i32
+  di
+    pass
+  do
+do
+
+gfx_main
+di
+  gfx_await_next_frame
+  gfx_await_next_frame
+  return exit_success
+do

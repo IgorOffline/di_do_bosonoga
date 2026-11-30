@@ -465,7 +465,7 @@ fn word(text: &str) -> Tok<'_> {
         "false_bool" => Tok::Literal(Value::Bool(false)),
         "true_optional_bool" => Tok::Literal(Value::present(Value::Bool(true))),
         "false_optional_bool" => Tok::Literal(Value::present(Value::Bool(false))),
-        "gfx_delta_time" | "gfx_heap_bytes" | "gfx_key" | "gfx_mouse_move_x"
+        "gfx_delta_time" | "gfx_heap_bytes" | "gfx_frame_steps" | "gfx_key" | "gfx_mouse_move_x"
         | "gfx_mouse_move_y" | "gfx_mouse_captured" | "gfx_width" | "gfx_height" => {
             Tok::GfxValue(text)
         }
